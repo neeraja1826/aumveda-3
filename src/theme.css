@@ -1,0 +1,75 @@
+/**
+ * THEME CONFIGURATION — Tailwind v4
+ * Aumveda Wellness - Nature-Inspired Theme
+ */
+@theme {
+	/* Primary Colors - Nature Palette */
+	--color-primary: #4a7c59;
+	--color-primary-foreground: #ffffff;
+	--color-primary-light: #6b9b7a;
+	--color-primary-dark: #3a6247;
+
+	/* Secondary - Earth Brown */
+	--color-secondary: #8b6f47;
+	--color-secondary-foreground: #ffffff;
+	--color-secondary-light: #a68b5b;
+	--color-secondary-dark: #6d5639;
+
+	/* Accent - Soft Yellow */
+	--color-accent: #d4a84b;
+	--color-accent-foreground: #2d2d2d;
+	--color-accent-light: #e8c97a;
+	--color-accent-dark: #b8923d;
+
+	/* Moss Green */
+	--color-moss: #8fbc8f;
+	--color-moss-light: #b8d4b8;
+	--color-moss-dark: #6a9b6a;
+
+	/* Cream/Natural */
+	--color-cream: #faf8f5;
+	--color-cream-dark: #f5f0e8;
+	--color-natural: #f7f4ef;
+
+	/* Leaf Green */
+	--color-leaf: #228b22;
+	--color-leaf-light: #32cd32;
+	--color-leaf-dark: #1a6b1a;
+
+	/* Neutrals */
+	--color-muted: #f5f0e8;
+	--color-muted-foreground: #6b6b6b;
+
+	--color-destructive: #dc6b5c;
+	--color-destructive-foreground: #ffffff;
+
+	--color-border: #e0ddd5;
+	--color-input: #e8e5de;
+	--color-ring: #4a7c59;
+
+	/* Background */
+	--color-background: #ffffff;
+	--color-foreground: #2d3b2d;
+
+	/* Text */
+	--color-text-primary: #2d3b2d;
+	--color-text-secondary: #5a6b5a;
+	--color-text-muted: #8a9b8a;
+
+	/* Radius - Organic shapes */
+	--radius-sm: 0.75rem;
+	--radius-md: 1rem;
+	--radius-lg: 1.5rem;
+	--radius-xl: 2rem;
+	--radius-2xl: 3rem;
+	--radius-full: 9999px;
+
+	/* Fonts */
+	--font-sans: 'Poppins', system-ui, sans-serif;
+	--font-serif: 'Playfair Display', Georgia, serif;
+
+	/* Shadows */
+	--shadow-soft: 0 4px 20px #0000000d;
+	--shadow-card: 0 8px 30px #00000012;
+	--shadow-float: 0 15px 50px #00000015;
+}
