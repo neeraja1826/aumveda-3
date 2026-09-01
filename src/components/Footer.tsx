@@ -1,4 +1,5 @@
-import { Leaf, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { Leaf, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const footerLinks = {
   shop: ['All Products', 'Herbs & Powders', 'Supplements', 'Essential Oils', 'Skincare', 'Gift Sets'],
@@ -8,6 +9,15 @@ const footerLinks = {
 };
 
 export default function Footer() {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    setSubscribed(true);
+  };
+
   return (
     <footer className="bg-text-primary text-white">
       <div className="border-b border-white/10">
@@ -21,17 +31,34 @@ export default function Footer() {
                 Get exclusive offers, wellness tips, and be the first to know about new products.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-4 text-white placeholder:text-white/40 focus:outline-none focus:border-primary"
-              />
-              <button className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-light text-white px-8 py-4 rounded-full font-medium transition-colors">
-                Subscribe
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
+
+            {subscribed ? (
+              <div className="bg-emerald-900/50 border border-emerald-500/40 p-4 rounded-2xl flex items-center gap-3 animate-fade-in">
+                <CheckCircle2 className="w-6 h-6 text-emerald-400 flex-shrink-0" />
+                <div>
+                  <h4 className="font-bold text-sm text-white">Welcome to AumVeda Circle!</h4>
+                  <p className="text-xs text-white/80">Use promo code <span className="font-mono font-bold text-amber-300">VEDA15</span> in your bag for 15% off!</p>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-4">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  className="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-4 text-white placeholder:text-white/40 focus:outline-none focus:border-primary text-sm"
+                  required
+                />
+                <button
+                  type="submit"
+                  className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-light text-white px-8 py-4 rounded-full font-medium transition-colors text-sm shadow-md"
+                >
+                  Subscribe
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>
@@ -45,7 +72,7 @@ export default function Footer() {
               </div>
               <span className="font-serif text-2xl font-semibold">Aumveda</span>
             </a>
-            <p className="text-white/60 mb-6 max-w-xs">
+            <p className="text-white/60 mb-6 max-w-xs text-sm">
               Bringing the ancient wisdom of Ayurveda to modern wellness through authentic, sustainable products.
             </p>
             <div className="flex flex-col gap-3 text-sm text-white/60">
@@ -65,18 +92,18 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-5">Shop</h4>
+            <h4 className="font-semibold mb-5 text-sm">Shop</h4>
             <ul className="flex flex-col gap-3 text-sm text-white/60">
               {footerLinks.shop.map((link) => (
                 <li key={link}>
-                  <a href="#" className="hover:text-white transition-colors">{link}</a>
+                  <a href="#shop" className="hover:text-white transition-colors">{link}</a>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-5">Company</h4>
+            <h4 className="font-semibold mb-5 text-sm">Company</h4>
             <ul className="flex flex-col gap-3 text-sm text-white/60">
               {footerLinks.company.map((link) => (
                 <li key={link}>
@@ -87,7 +114,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-5">Support</h4>
+            <h4 className="font-semibold mb-5 text-sm">Support</h4>
             <ul className="flex flex-col gap-3 text-sm text-white/60">
               {footerLinks.support.map((link) => (
                 <li key={link}>
@@ -98,11 +125,11 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-5">Learn</h4>
+            <h4 className="font-semibold mb-5 text-sm">Learn</h4>
             <ul className="flex flex-col gap-3 text-sm text-white/60">
               {footerLinks.learn.map((link) => (
                 <li key={link}>
-                  <a href="#" className="hover:text-white transition-colors">{link}</a>
+                  <a href="#blog" className="hover:text-white transition-colors">{link}</a>
                 </li>
               ))}
             </ul>
@@ -113,7 +140,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-white/40">
-            © 2024 Aumveda Wellness. All rights reserved.
+            © 2026 Aumveda Wellness. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4">
@@ -121,7 +148,7 @@ export default function Footer() {
               <a
                 key={index}
                 href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors text-white"
               >
                 <Icon className="w-5 h-5" />
               </a>
